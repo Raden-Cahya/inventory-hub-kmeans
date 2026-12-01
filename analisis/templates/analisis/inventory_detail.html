@@ -1,0 +1,329 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InventoryHub | Detail Produk</title>
+  <link rel="icon" type="image/png" href="{% static 'analisis/img/logo.png' %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="{% static 'analisis/css/base.css' %}">
+  <style>
+    .detail-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 2.5rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.02); max-width: 800px; margin: 0 auto;
+    }
+    .detail-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2rem; border-bottom: 1px solid var(--border); padding-bottom: 1.5rem; }
+    .product-title { font-size: 2rem; font-weight: 800; font-family: 'Syne', sans-serif; color: var(--text-primary); line-height: 1.1; }
+    .product-code { font-family: monospace; color: var(--text-muted); font-size: 0.9rem; margin-top: 0.5rem; display: block; }
+    
+    .data-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin-bottom: 2rem; }
+    .data-box { background: var(--bg-2); padding: 1.2rem; border-radius: 12px; border: 1px solid var(--border); }
+    .data-lbl { font-size: 0.75rem; font-weight: 700; color: var(--text-soft); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+    .data-val { font-size: 1.5rem; font-weight: 700; color: var(--text-primary); font-family: 'Syne', sans-serif; }
+    
+    .btn-back {
+      display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px;
+      background: var(--bg-2); border: 1px solid var(--border); border-radius: 8px;
+      color: var(--text-primary); font-weight: 600; font-size: 0.9rem; text-decoration: none; transition: all 0.2s;
+    }
+    .btn-back:hover { background: var(--border); }
+  </style>
+</head>
+<body class="light-mode-override">
+
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <!-- Gunting 'overflow: hidden' udah dihapus biar teks bisa napas -->
+      <div class="sidebar-logo" style="display: flex; align-items: center;">
+        
+        <!-- Logo mini 28px -->
+        <div class="sidebar-logo-image-box" style="flex-shrink: 0; width: 28px !important; height: 28px !important; background: transparent !important; border: none !important; border-radius: 0 !important; margin-right: 8px;">
+          <img src="{% static 'analisis/img/logo.png' %}" alt="Logo" style="width: 100% !important; height: 100% !important; object-fit: contain !important; border-radius: 0 !important;">
+        </div>
+        
+        <!-- Font 1.1rem (Ukuran Emas), font-weight bawaan asli, dan letter-spacing dirapetin dikit -->
+        <span class="sidebar-logo-text" style="white-space: nowrap; font-size: 1.1rem !important; letter-spacing: -0.5px;">Inventory<span class="accent">Hub</span></span>
+      </div>
+      
+      <button class="sidebar-close-btn" onclick="closeSidebar()" style="flex-shrink: 0;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <p class="sidebar-nav-label">Utama</p>
+      <a href="{% url 'dashboard' %}" class="sidebar-nav-item">
+        <span class="sidebar-nav-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span>
+        Dashboard
+      </a>
+      <a href="{% url 'inventory_list' %}" class="sidebar-nav-item active">
+        <span class="sidebar-nav-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg></span>
+        Daftar Inventori
+        <span class="sidebar-active-pip"></span>
+      </a>
+      <a href="{% url 'upload' %}" class="sidebar-nav-item">
+        <span class="sidebar-nav-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></span>
+        Upload Inventori
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-avatar">{{ request.user.username|slice:":2"|upper }}</div>
+        <div>
+          <p class="sidebar-user-name">{{ request.user.username }}</p>
+          <p class="sidebar-user-role">Administrator</p>
+        </div>
+      </div>
+      <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="btn-logout"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg> Logout</button>
+      </form>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="hamburger-btn" onclick="toggleSidebar()"><span></span><span></span><span></span></button>
+        <div class="topbar-breadcrumb">
+          <span style="color:var(--text-muted)">InventoryHub</span>
+          <span class="breadcrumb-sep">›</span>
+          <a href="{% url 'inventory_list' %}" style="color:var(--text-muted); text-decoration:none;">Daftar Inventori</a>
+          <span class="breadcrumb-sep">›</span>
+          <span class="breadcrumb-current">Detail Produk</span>
+        </div>
+      </div>
+            <div class="topbar-right">
+        <div class="date-chip">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--primary); margin-right: 6px; margin-bottom: 2px; vertical-align: middle;">
+            <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+          <span id="live-clock" style="vertical-align: middle;">—/—/—— —:—:—</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="dash-body" style="padding-top: 2rem;">
+      <div class="detail-card anim-up d1">
+        
+        <div class="detail-header">
+          <div>
+            <h1 class="product-title">{{ item.product_name }}</h1>
+            <span class="product-code">KODE SKU: {{ item.input_kode }}</span>
+          </div>
+          <div>
+            {% if item.cluster_label == 'Fast Moving' %}
+              <span class="badge badge-neon" style="font-size: 1rem; padding: 8px 16px;"><span class="badge-dot" style="background:var(--primary)"></span>Fast Moving</span>
+            {% elif item.cluster_label == 'Slow Moving' %}
+              <span class="badge badge-orange" style="font-size: 1rem; padding: 8px 16px;"><span class="badge-dot" style="background:var(--orange)"></span>Slow Moving</span>
+            {% else %}
+              <span class="badge badge-red" style="font-size: 1rem; padding: 8px 16px;"><span class="badge-dot" style="background:var(--red)"></span>Dead Stock</span>
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="data-grid">
+          <div class="data-box">
+            <p class="data-lbl">Stok Awal</p>
+            <p class="data-val">{{ item.stok_awal }} <span style="font-size:0.9rem; color:var(--text-soft); font-weight:500">Unit</span></p>
+          </div>
+          <div class="data-box">
+            <p class="data-lbl">Total Penjualan</p>
+            <p class="data-val" style="color:var(--primary)">{{ item.penjualan }} <span style="font-size:0.9rem; color:var(--text-soft); font-weight:500">Unit</span></p>
+          </div>
+          <div class="data-box">
+            <p class="data-lbl">Total Pembelian (Restock)</p>
+            <p class="data-val">{{ item.pembelian }} <span style="font-size:0.9rem; color:var(--text-soft); font-weight:500">Unit</span></p>
+          </div>
+          <div class="data-box">
+            <p class="data-lbl">Sisa Stok Akhir</p>
+            <p class="data-val" style="color:var(--red)">{{ item.stok_akhir }} <span style="font-size:0.9rem; color:var(--text-soft); font-weight:500">Unit</span></p>
+          </div>
+        </div>
+
+        <div style="margin-top: 2.5rem; background: var(--bg-2); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+            <div>
+              <h3 style="font-size: 1.2rem; font-weight: 800; font-family: 'Syne', sans-serif; color: var(--text-primary);">📈 Tren Penjualan</h3>
+              <p style="font-size: 0.85rem; color: var(--text-soft);">Riwayat pergerakan stok keluar</p>
+            </div>
+            
+            <div style="display: flex; gap: 10px; align-items: center;">
+              <select id="monthSelector" onchange="changeMonth(this.value)" style="padding: 6px 12px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-primary); font-size: 0.8rem; font-weight: 700; cursor: pointer; outline: none;">
+                <option value="0">Januari</option>
+                <option value="1">Februari</option>
+                <option value="2">Maret</option>
+                <option value="3">April</option>
+                <option value="4">Mei</option>
+                <option value="5" selected>Juni</option>
+                <option value="6">Juli</option>
+                <option value="7">Agustus</option>
+                <option value="8">September</option>
+                <option value="9">Oktober</option>
+                <option value="10">November</option>
+                <option value="11">Desember</option>
+              </select>
+              <div style="display: flex; gap: 4px; padding: 4px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px;">
+                <button id="btnMonth" onclick="updateChart('month', this)" style="padding: 6px 14px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; background: var(--bg-2); color: var(--primary); box-shadow: 0 1px 3px rgba(0,0,0,0.1); border: none; cursor: pointer;">Harian</button>
+                <button id="btnYear" onclick="updateChart('year', this)" style="padding: 6px 14px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; background: transparent; color: var(--text-soft); border: none; cursor: pointer;">12 Bulan</button>
+              </div>
+            </div>
+          </div>
+          
+          <div style="height: 250px; position: relative;">
+            <canvas id="transactionChart"></canvas>
+          </div>
+        </div>
+        <div style="margin-top: 2rem;">
+          <a href="{% url 'inventory_list' %}" class="btn-back">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            Kembali ke Daftar
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="{% static 'analisis/js/sidebar.js' %}"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const ctx = document.getElementById('transactionChart').getContext('2d');
+      let trxChart;
+
+      // --- LOGIKA DATA DUMMY YANG SINKRON ---
+      const totalPenjualan = Number("{{ item.penjualan|default:0 }}");
+      
+// 1. Pecah total penjualan HANYA ke 6 Bulan Pertama (Jan - Jun)
+      const labels12Months = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Ags', 'Sep', 'Okt', 'Nov', 'Des'];
+      let sisaTahunan = totalPenjualan;
+      
+      const data12Months = Array.from({length: 12}, (_, i) => {
+          // Paksa bulan Juli sampai Desember (index 6-11) jadi 0
+          if (i >= 6) return 0; 
+          
+          // Sisa stok masukkan semua ke bulan Juni (index 5)
+          if (i === 5) return sisaTahunan > 0 ? sisaTahunan : 0; 
+          
+          // Sebar data random hanya untuk Jan - Mei
+          let val = Math.floor(Math.random() * (sisaTahunan / (6 - i)) * 1.5);
+          sisaTahunan -= val;
+          return val;
+      });
+
+      // 2. Pecah masing-masing bulan ke 30 Hari
+      const labels30Days = Array.from({length: 30}, (_, i) => `Tgl ${i+1}`);
+      const dataHarianPerBulan = data12Months.map(totalBulanIni => {
+          // Kalau total bulannya 0 (Juli-Des), buat array isinya 0 semua
+          if (totalBulanIni === 0) {
+              return Array(30).fill(0);
+          }
+          
+          let sisaBulanan = totalBulanIni;
+          return Array.from({length: 30}, (_, i) => {
+              if (i === 29) return sisaBulanan > 0 ? sisaBulanan : 0;
+              let dailyVal = Math.floor(Math.random() * (sisaBulanan / (30 - i)) * 1.5);
+              sisaBulanan -= dailyVal;
+              return dailyVal;
+          });
+      });
+
+      let currentView = 'month'; 
+      let selectedMonthIdx = 5; // Default: Halaman buka langsung ke bulan Juni
+
+      // --- INISIALISASI GRAFIK ---
+      trxChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: labels30Days,
+          datasets: [{
+            label: 'Unit Terjual',
+            data: dataHarianPerBulan[selectedMonthIdx],
+            borderColor: '#1d4ed8', 
+            backgroundColor: 'rgba(29, 78, 216, 0.1)',
+            borderWidth: 2, pointBackgroundColor: '#fff',
+            pointBorderColor: '#1d4ed8', pointBorderWidth: 2,
+            pointRadius: 3, fill: true, tension: 0.4 
+          }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { beginAtZero: true, grid: { color: '#e2e8f0', drawBorder: false }, ticks: { color: '#64748b' } },
+            x: { grid: { display: false }, ticks: { color: '#64748b', maxTicksLimit: 10 } }
+          }
+        }
+      });
+
+      // --- FUNGSI GANTI BULAN DARI DROPDOWN ---
+      window.changeMonth = function(val) {
+        selectedMonthIdx = parseInt(val);
+        if (currentView === 'month') {
+          trxChart.data.datasets[0].data = dataHarianPerBulan[selectedMonthIdx];
+          trxChart.update();
+        }
+      };
+
+      // --- FUNGSI TOGGLE (HARIAN / 12 BULAN) ---
+      window.updateChart = function(type, btnObj) {
+        currentView = type;
+        const monthSelector = document.getElementById('monthSelector');
+        const btnMonth = document.getElementById('btnMonth');
+        const btnYear = document.getElementById('btnYear');
+
+        btnMonth.style = "padding: 6px 14px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; background: transparent; color: var(--text-soft); border: none; cursor: pointer;";
+        btnYear.style = "padding: 6px 14px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; background: transparent; color: var(--text-soft); border: none; cursor: pointer;";
+        
+        btnObj.style = "padding: 6px 14px; border-radius: 6px; font-size: 0.8rem; font-weight: 700; background: var(--bg-card); color: var(--primary); box-shadow: 0 1px 3px rgba(0,0,0,0.1); border: none; cursor: pointer;";
+
+        if (type === 'month') {
+          monthSelector.style.display = 'inline-block';
+          trxChart.data.labels = labels30Days;
+          trxChart.data.datasets[0].data = dataHarianPerBulan[selectedMonthIdx];
+        } else {
+          monthSelector.style.display = 'none';
+          trxChart.data.labels = labels12Months;
+          trxChart.data.datasets[0].data = data12Months;
+        }
+        trxChart.update();
+      };
+    });
+  </script>
+
+<script>
+    // Mesin Sinkronisasi Jam Real-time
+    function updateClock() {
+      const now = new Date();
+      const day = String(now.getDate()).padStart(2, '0');
+      const month = String(now.getMonth() + 1).padStart(2, '0');
+      const year = now.getFullYear();
+      const hours = String(now.getHours()).padStart(2, '0');
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      const seconds = String(now.getSeconds()).padStart(2, '0');
+      
+      // Mesin nyari bodi dengan ID 'live-clock'
+      const clockElement = document.getElementById('live-clock');
+      if (clockElement) {
+        clockElement.innerText = `${day}/${month}/${year} ${hours}:${minutes}:${seconds}`;
+      }
+    }
+    // Update setiap 1 detik
+    setInterval(updateClock, 1000);
+    updateClock(); 
+  </script>
+
+</body>
+</html>

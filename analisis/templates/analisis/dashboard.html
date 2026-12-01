@@ -1,0 +1,436 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InventoryHub | Dashboard</title>
+  <link rel="icon" type="image/png" href="{% static 'analisis/img/logo.png' %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="{% static 'analisis/css/base.css' %}">
+  <link rel="stylesheet" href="{% static 'analisis/css/dashboard.css' %}">
+</head>
+<body>
+
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <!-- Gunting 'overflow: hidden' udah dihapus biar teks bisa napas -->
+      <div class="sidebar-logo" style="display: flex; align-items: center;">
+        
+        <!-- Logo mini 28px -->
+        <div class="sidebar-logo-image-box" style="flex-shrink: 0; width: 28px !important; height: 28px !important; background: transparent !important; border: none !important; border-radius: 0 !important; margin-right: 8px;">
+          <img src="{% static 'analisis/img/logo.png' %}" alt="Logo" style="width: 100% !important; height: 100% !important; object-fit: contain !important; border-radius: 0 !important;">
+        </div>
+        
+        <!-- Font 1.1rem (Ukuran Emas), font-weight bawaan asli, dan letter-spacing dirapetin dikit -->
+        <span class="sidebar-logo-text" style="white-space: nowrap; font-size: 1.1rem !important; letter-spacing: -0.5px;">Inventory<span class="accent">Hub</span></span>
+      </div>
+      
+      <button class="sidebar-close-btn" onclick="closeSidebar()" style="flex-shrink: 0;">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <p class="sidebar-nav-label">Utama</p>
+     
+      <a href="{% url 'dashboard' %}" class="sidebar-nav-item active">
+        <span class="sidebar-nav-icon">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+          </svg>
+        </span>
+        Dashboard
+        <span class="sidebar-active-pip"></span>
+      </a>
+
+      <a href="{% url 'inventory_list' %}" class="sidebar-nav-item">
+        <span class="sidebar-nav-icon">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line>
+          </svg>
+        </span>
+        Daftar Inventori
+      </a>
+
+      <a href="{% url 'upload' %}" class="sidebar-nav-item">
+        <span class="sidebar-nav-icon">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+        </span>
+        Upload Inventori
+      </a>
+    </nav>
+
+    {% if request.user.is_staff %}
+    <!-- <nav class="sidebar-nav" style="margin-top: 0; padding-top: 0;">
+      <p class="sidebar-nav-label" style="margin-top:0.5rem">Sistem</p>
+      <a href="#" class="sidebar-nav-item">
+        <span class="sidebar-nav-icon">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+          </svg>
+        </span>
+        Riwayat Upload
+      </a>
+    </nav> -->
+    {% endif %}
+
+    <div class="sidebar-footer">
+      <div class="sidebar-user">
+        <div class="sidebar-avatar">{{ request.user.username|slice:":2"|upper }}</div>
+        <div>
+          <p class="sidebar-user-name">{{ request.user.username }}</p>
+          <p class="sidebar-user-role">Administrator</p>
+        </div>
+      </div>
+      <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="btn-logout">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/>
+            <polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+          Logout
+        </button>
+      </form>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="hamburger-btn" onclick="toggleSidebar()">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="topbar-breadcrumb">
+          <span style="color:var(--text-muted)">InventoryHub</span>
+          <span class="breadcrumb-sep">›</span>
+          <span class="breadcrumb-current">Dashboard</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="date-chip">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--primary); margin-right: 6px; margin-bottom: 2px; vertical-align: middle;">
+            <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+          <span id="live-clock" style="vertical-align: middle;">—/—/—— —:—:—</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="dash-body">
+      <div class="page-hero anim-up d1">
+        <h1 class="page-title">Inventory <span class="title-accent">Analytics</span></h1>
+        <p class="page-sub">Analisis K-Means Clustering: Fast, Slow, & Dead Stock</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card anim-up d1" data-color="neon" style="border-top: 3px solid #4f46e5;">
+          <div class="stat-glow" style="background:#4f46e5"></div>
+          <div class="stat-icon-wrap" style="background:#e0e7ff; color:#4f46e5; width:45px; height:45px; display:flex; align-items:center; justify-content:center; border-radius:12px;">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          </div>
+          <div class="stat-val" style="color:#4f46e5; margin-top:10px;">{{ fast_count|default:"0" }}</div>
+          <div class="stat-lbl">Fast Moving</div>
+          <div class="badge badge-neon" style="margin-top:10px; background:#e0e7ff; color:#4f46e5; font-weight:bold;"><span class="badge-dot" style="background:#4f46e5"></span>Laris Manis</div>
+        </div>
+
+        <div class="stat-card anim-up d2" data-color="orange">
+          <div class="stat-glow" style="background:var(--orange)"></div>
+          <div class="stat-icon-wrap" style="background:var(--orange-dim);color:var(--orange)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg>
+          </div>
+          <div class="stat-val" style="color:var(--orange)">{{ slow_count|default:"0" }}</div>
+          <div class="stat-lbl">Slow Moving</div>
+          <div class="badge badge-orange" style="margin-top:10px"><span class="badge-dot" style="background:var(--orange)"></span>Kurang Laku</div>
+        </div>
+
+        <div class="stat-card anim-up d3" data-color="red">
+          <div class="stat-glow" style="background:var(--red)"></div>
+          <div class="stat-icon-wrap" style="background:var(--red-dim);color:var(--red)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+          </div>
+          <div class="stat-val" style="color:var(--red)">{{ dead_count|default:"0" }}</div>
+          <div class="stat-lbl">Dead Stock</div>
+          <div class="badge badge-red" style="margin-top:10px"><span class="badge-dot" style="background:var(--red)"></span>Stok Mati</div>
+        </div>
+
+        <div class="stat-card anim-up d4" data-color="purple">
+          <div class="stat-glow" style="background:var(--purple)"></div>
+          <div class="stat-icon-wrap" style="background:var(--purple-dim);color:var(--purple)">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/></svg>
+          </div>
+          <div class="stat-val" style="color:var(--purple)">{{ total_produk|default:"0" }}</div>
+          <div class="stat-lbl">Total Produk Valid</div>
+          <div class="badge badge-purple" style="margin-top:10px"><span class="badge-dot" style="background:var(--purple)"></span>Keseluruhan</div>
+        </div>
+      </div>
+
+<!-- BAGIAN STATS GRID TETAP BIARIN DI SINI -->
+      <!-- ... -->
+
+      <!-- BUNGKUS PROMO WIDGET MULAI DARI SINI -->
+      {% if total_produk > 0 %}
+      <div class="promo-widget anim-up d2" style="background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border-left: 5px solid #3b82f6; border-radius: 12px; padding: 20px; margin-bottom: 25px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+        <div style="display: flex; align-items: center; margin-bottom: 15px;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" style="margin-right: 10px;">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+          <h3 style="margin: 0; color: #1e3a8a; font-weight: 700; font-size: 1.1rem;">Info Promo Aktif InventoryHub</h3>
+        </div>
+        <ul style="list-style-type: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px;">
+          {% for promo in promo_list %}
+          <li style="background: white; padding: 12px 15px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #bfdbfe;">
+            <div>
+              <span style="font-weight: 700; color: #1e40af; display: block;">{{ promo.nama_barang }}</span>
+              <span style="font-size: 0.85rem; color: #64748b;">Periode: {{ promo.periode }}</span>
+            </div>
+            <span style="background: #ef4444; color: white; font-weight: 700; padding: 4px 10px; border-radius: 20px; font-size: 0.85rem;">{{ promo.keterangan_diskon }}</span>
+          </li>
+          {% empty %}
+          <li style="color: #64748b; font-style: italic;">Tidak ada promo aktif untuk saat ini.</li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+      <!-- TUTUP BUNGKUSANNYA DI SINI -->
+
+      <div class="charts-row anim-up d3">
+        <div class="glass-card">
+          <div class="card-header">
+            <div>
+              <p class="card-title">📊 Top 5 Fast Moving</p>
+              <p class="card-sub">Produk dengan penjualan tertinggi</p>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="topFastChart"></canvas>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-header">
+            <div>
+              <p class="card-title">🎯 Distribusi Cluster</p>
+              <p class="card-sub">Proporsi status inventori (K-Means)</p>
+            </div>
+          </div>
+          <div class="chart-wrap" style="display: flex; align-items: center; gap: 1rem;">
+            <div style="flex:1; height:100%; position:relative;">
+              <canvas id="clusterChart"
+                      data-fast="{{ fast_count|default:'0' }}"
+                      data-slow="{{ slow_count|default:'0' }}"
+                      data-dead="{{ dead_count|default:'0' }}">
+              </canvas>
+            </div>
+            <div id="clusterLegend" class="delivery-legend"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tables-row anim-up d4">
+        <div class="glass-card">
+          <div class="card-header">
+            <div><p class="card-title">🚀 Fast Moving</p><p class="card-sub">Perlu restock segera</p></div>
+            <span class="badge badge-neon"><span class="badge-dot" style="background:#4f46e5"></span>Prioritas Utama</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>Nama Produk</th><th>Stok Akhir</th><th class="col-bar">Bar</th></tr></thead>
+              <tbody id="fastTable">
+                {% for item in top_fast %}
+                <tr>
+                  <td><span class="rank-badge rank-fast" style="background:#e0e7ff; color:#4f46e5; border-color:#c7d2fe;">{{ forloop.counter }}</span></td>
+                  <td class="product-name">{{ item.product_name }}</td>
+                  <td class="qty-neon" style="color:#4f46e5;">{{ item.stok_akhir|floatformat:0 }}</td>
+                  <td class="col-bar">
+                    <div class="progress-bg"><div class="progress-fill progress-neon" style="background:#4f46e5" data-qty="{{ item.stok_akhir }}" data-type="fast"></div></div>
+                  </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="4" class="empty-row">Belum ada data.</td></tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="glass-card">
+          <div class="card-header">
+            <div><p class="card-title">☠️ Dead Stock</p><p class="card-sub">Barang tidak laku</p></div>
+            <span class="badge badge-red"><span class="badge-dot" style="background:var(--red)"></span>Evaluasi</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>Nama Produk</th><th>Stok Akhir</th><th class="col-bar">Bar</th></tr></thead>
+              <tbody id="deadTable">
+                {% for item in top_dead %}
+                <tr>
+                  <td><span class="rank-badge" style="background:var(--red-dim);color:var(--red);border:1px solid var(--red-border)">{{ forloop.counter }}</span></td>
+                  <td class="product-name">{{ item.product_name }}</td>
+                  <td class="qty-orange" style="color:var(--red)">{{ item.stok_akhir|floatformat:0 }}</td>
+                  <td class="col-bar">
+                    <div class="progress-bg"><div class="progress-fill" style="background:var(--red)" data-qty="{{ item.stok_akhir }}" data-type="dead"></div></div>
+                  </td>
+                </tr>
+                {% empty %}
+                <tr><td colspan="4" class="empty-row">Belum ada data.</td></tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-card anim-up d5" style="margin-bottom:2rem">
+        <div class="card-header">
+          <div><p class="card-title">📋 Rekap Keseluruhan K-Means</p><p class="card-sub">Semua dataset yang telah di-clustering</p></div>
+          
+          <!-- TOMBOL FILTER -->
+          <div class="tab-group" style="display: flex; gap: 8px; background: #f8fafc; padding: 6px; border-radius: 50px; border: 1px solid #cbd5e1;">
+            
+            <!-- TOMBOL 'SEMUA' JADI HIJAU -->
+            <button class="tab-btn active" onclick="saringTabelDanTombol('all', this)"
+                    style="background: #10b981 !important; color: white !important; border: 2px solid #059669 !important; padding: 6px 20px; border-radius: 50px; font-weight: 700; font-size: 0.85rem; cursor: pointer; transition: all 0.2s;">
+              Semua
+            </button>
+            
+            <button class="tab-btn" onclick="saringTabelDanTombol('Fast Moving', this)"
+                    style="background: white !important; color: #475569 !important; border: 2px solid #94a3b8 !important; padding: 6px 20px; border-radius: 50px; font-weight: 700; font-size: 0.85rem; cursor: pointer; transition: all 0.2s;">
+              Fast
+            </button>
+            <button class="tab-btn" onclick="saringTabelDanTombol('Slow Moving', this)"
+                    style="background: white !important; color: #475569 !important; border: 2px solid #94a3b8 !important; padding: 6px 20px; border-radius: 50px; font-weight: 700; font-size: 0.85rem; cursor: pointer; transition: all 0.2s;">
+              Slow
+            </button>
+            <button class="tab-btn" onclick="saringTabelDanTombol('Dead Stock', this)"
+                    style="background: white !important; color: #475569 !important; border: 2px solid #94a3b8 !important; padding: 6px 20px; border-radius: 50px; font-weight: 700; font-size: 0.85rem; cursor: pointer; transition: all 0.2s;">
+              Dead
+            </button>
+          </div>
+        </div>
+        
+        <div class="table-wrap" style="overflow-x: auto;">
+          <table style="font-size: 0.85rem; width: 100%;">
+            <thead>
+              <tr>
+                <th style="white-space: nowrap; padding: 12px 15px;">KODE</th>
+                <th style="white-space: nowrap; padding: 12px 15px;">NAMA PRODUK</th>
+                <th style="white-space: nowrap; padding: 12px 15px;">STOK AWAL</th>
+                <th style="white-space: nowrap; padding: 12px 15px;">PEMBELIAN</th>
+                <th style="white-space: nowrap; padding: 12px 15px;">PENJUALAN</th>
+                <th style="white-space: nowrap; padding: 12px 15px;">STOK AKHIR</th>
+                <th style="white-space: nowrap; padding: 12px 15px;">CLUSTER (LABEL)</th>
+              </tr>
+            </thead>
+           
+            <tbody id="tabelRekapBody">
+              {% for item in all_items %}
+              <tr class="tabel-baris" data-cluster="{{ item.cluster_label }}">
+                <td style="color:var(--text-muted); font-family:monospace; white-space: nowrap;">{{ item.input_kode }}</td>
+                <td style="font-weight:700; color:var(--text-primary); min-width: 150px;">{{ item.product_name }}</td>
+                <td>{{ item.stok_awal }}</td>
+                <td>{{ item.pembelian }}</td>
+                <td style="font-weight:700">{{ item.penjualan }}</td>
+                <td>{{ item.stok_akhir }}</td>
+                <td style="white-space: nowrap;">
+                  {% if item.cluster_label == 'Fast Moving' %}
+                    <span class="badge badge-neon">Fast</span>
+                  {% elif item.cluster_label == 'Slow Moving' %}
+                    <span class="badge badge-orange">Slow</span>
+                  {% else %}
+                    <span class="badge badge-red">Dead</span>
+                  {% endif %}
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="{% static 'analisis/js/sidebar.js' %}"></script>
+  <script src="{% static 'analisis/js/dashboard.js' %}?v=124"></script>
+ 
+  <script>
+    // Mesin Jam Real-time
+    function updateClock() {
+      const now = new Date();
+      const day = String(now.getDate()).padStart(2, '0');
+      const month = String(now.getMonth() + 1).padStart(2, '0');
+      const year = now.getFullYear();
+      const hours = String(now.getHours()).padStart(2, '0');
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      const seconds = String(now.getSeconds()).padStart(2, '0');
+     
+      const clockElement = document.getElementById('live-clock');
+      if (clockElement) {
+        clockElement.innerText = `${day}/${month}/${year} ${hours}:${minutes}:${seconds}`;
+      }
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // Mesin Saring Tabel dengan Kode Warna Kontras Tinggi & Bentuk Pill
+    function saringTabelDanTombol(kategori, btnElement) {
+      const indukTombol = btnElement.parentElement;
+      const daftarTombol = indukTombol.querySelectorAll('.tab-btn');
+      
+      // Reset
+      daftarTombol.forEach(btn => {
+        btn.style.setProperty('background', 'white', 'important');
+        btn.style.setProperty('color', '#475569', 'important');
+        btn.style.setProperty('border', '2px solid #94a3b8', 'important');
+      });
+     
+      // Warna Aktif
+      // Warna Aktif (Sudah Ditukar: Semua = Hijau, Fast = Biru)
+      if (kategori === 'all') {
+        btnElement.style.setProperty('background', '#10b981', 'important'); // Hijau
+        btnElement.style.setProperty('color', 'white', 'important');
+        btnElement.style.setProperty('border', '2px solid #059669', 'important');
+      } else if (kategori === 'Fast Moving') {
+        btnElement.style.setProperty('background', '#4f46e5', 'important'); // Biru Indigo
+        btnElement.style.setProperty('color', 'white', 'important');
+        btnElement.style.setProperty('border', '2px solid #4338ca', 'important');
+      } else if (kategori === 'Slow Moving') {
+        btnElement.style.setProperty('background', '#f59e0b', 'important'); // Oranye
+        btnElement.style.setProperty('color', 'white', 'important');
+        btnElement.style.setProperty('border', '2px solid #d97706', 'important');
+      } else if (kategori === 'Dead Stock') {
+        btnElement.style.setProperty('background', '#ef4444', 'important'); // Merah
+        btnElement.style.setProperty('color', 'white', 'important');
+        btnElement.style.setProperty('border', '2px solid #dc2626', 'important');
+      }
+
+      // Saring Baris
+      const semuaBaris = document.querySelectorAll('.tabel-baris');
+      semuaBaris.forEach(baris => {
+        const klasterBaris = baris.getAttribute('data-cluster');
+        if (kategori === 'all' || klasterBaris === kategori) {
+          baris.style.setProperty('display', '', 'important');
+        } else {
+          baris.style.setProperty('display', 'none', 'important');
+        }
+      });
+    }
+  </script>
+</body>
+</html>

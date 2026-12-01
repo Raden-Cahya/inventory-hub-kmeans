@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram name="BPMN Sistem Inventory Hub" id="bpmn1">
+    <mxGraphModel dx="1422" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- ==================== POOL FRAME ==================== -->
+
+        <mxCell id="pool_border" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#4A6FA5;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="1360" height="770" as="geometry"/>
+        </mxCell>
+        <mxCell id="pool_title" value="&lt;b&gt;Sistem Inventory Hub&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#4A6FA5;fontColor=#FFFFFF;fontSize=14;strokeColor=#4A6FA5;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="1360" height="35" as="geometry"/>
+        </mxCell>
+
+        <!-- ==================== LANE BACKGROUNDS ==================== -->
+
+        <mxCell id="lane1_bg" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF8E1;strokeColor=none;opacity=40;" vertex="1" parent="1">
+          <mxGeometry x="60" y="55" width="1320" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane2_bg" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=none;opacity=40;" vertex="1" parent="1">
+          <mxGeometry x="60" y="205" width="1320" height="185" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane3_bg" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=none;opacity=40;" vertex="1" parent="1">
+          <mxGeometry x="60" y="390" width="1320" height="195" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane4_bg" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F3E5F5;strokeColor=none;opacity=40;" vertex="1" parent="1">
+          <mxGeometry x="60" y="585" width="1320" height="205" as="geometry"/>
+        </mxCell>
+
+        <!-- ==================== LANE LABELS (vertical text) ==================== -->
+
+        <mxCell id="lane1_lbl" value="&lt;b&gt;Superadmin&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF8E1;strokeColor=#4A6FA5;horizontal=0;fontSize=11;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="20" y="55" width="40" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane2_lbl" value="&lt;b&gt;Pengelola Toko&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E8F5E9;strokeColor=#4A6FA5;horizontal=0;fontSize=11;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="20" y="205" width="40" height="185" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane3_lbl" value="&lt;b&gt;Sistem&lt;br/&gt;(Web Django)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#4A6FA5;horizontal=0;fontSize=11;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="20" y="390" width="40" height="195" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane4_lbl" value="&lt;b&gt;Database&lt;br/&gt;SQLite&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F3E5F5;strokeColor=#4A6FA5;horizontal=0;fontSize=11;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="20" y="585" width="40" height="205" as="geometry"/>
+        </mxCell>
+
+        <!-- ==================== LANE SEPARATORS ==================== -->
+
+        <mxCell id="sep1" value="" style="endArrow=none;html=1;strokeColor=#4A6FA5;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="20" y="205" as="sourcePoint"/>
+            <mxPoint x="1380" y="205" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sep2" value="" style="endArrow=none;html=1;strokeColor=#4A6FA5;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="20" y="390" as="sourcePoint"/>
+            <mxPoint x="1380" y="390" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sep3" value="" style="endArrow=none;html=1;strokeColor=#4A6FA5;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="20" y="585" as="sourcePoint"/>
+            <mxPoint x="1380" y="585" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="vsep" value="" style="endArrow=none;html=1;strokeColor=#4A6FA5;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="60" y="55" as="sourcePoint"/>
+            <mxPoint x="60" y="790" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- ==================== LANE 1: SUPERADMIN ==================== -->
+
+        <!-- Start Event (lingkaran hijau tipis, TANPA teks "Mulai") -->
+        <mxCell id="start1" value="" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#C8E6C9;strokeColor=#2E7D32;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="100" y="115" width="30" height="30" as="geometry"/>
+        </mxCell>
+
+        <!-- Task: Manajemen Akun -->
+        <mxCell id="task_akun" value="Manajemen Akun&lt;br/&gt;&lt;i&gt;(Kredensial &amp;amp; Hak Akses)&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#FFE0B2;strokeColor=#FB8C00;strokeWidth=1.5;fontSize=10;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="180" y="105" width="210" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- Text Annotation: Superadmin punya akses penuh -->
+        <mxCell id="annot1" value="&lt;i&gt;Superadmin juga memiliki hak&lt;br/&gt;akses penuh terhadap seluruh&lt;br/&gt;fitur Pengelola Toko&lt;/i&gt;" style="shape=note;whiteSpace=wrap;html=1;size=14;fillColor=#FFFFCC;strokeColor=#CCCC00;fontSize=9;align=left;spacingLeft=6;spacingTop=2;" vertex="1" parent="1">
+          <mxGeometry x="460" y="72" width="210" height="55" as="geometry"/>
+        </mxCell>
+
+        <!-- ==================== LANE 2: PENGELOLA TOKO ==================== -->
+
+        <!-- Task: Autentikasi Login -->
+        <mxCell id="task_login" value="Melakukan&lt;br/&gt;Autentikasi Login" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#FFE0B2;strokeColor=#FB8C00;strokeWidth=1.5;fontSize=10;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="100" y="272" width="190" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- Task: Mengunggah Dataset -->
+        <mxCell id="task_upload" value="Mengunggah Dataset&lt;br/&gt;Persediaan Excel" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#FFE0B2;strokeColor=#FB8C00;strokeWidth=1.5;fontSize=10;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="400" y="272" width="210" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- Task: Melihat Dashboard -->
+        <mxCell id="task_dashboard" value="Melihat Dashboard &amp;amp;&lt;br/&gt;Klasifikasi Inventori" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#FFE0B2;strokeColor=#FB8C00;strokeWidth=1.5;fontSize=10;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="1020" y="272" width="210" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- End Event (lingkaran merah tebal, TANPA teks "Selesai") -->
+        <mxCell id="end1" value="" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#FFCDD2;strokeColor=#C62828;strokeWidth=3;" vertex="1" parent="1">
+          <mxGeometry x="1300" y="282" width="30" height="30" as="geometry"/>
+        </mxCell>
+
+        <!-- ==================== LANE 3: SISTEM (WEB DJANGO) ==================== -->
+
+        <!-- Exclusive Gateway (belah ketupat dengan X) -->
+        <mxCell id="gw_valid" value="&#215;" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF9C4;strokeColor=#F9A825;strokeWidth=1.5;fontSize=16;fontStyle=1;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="310" y="465" width="45" height="45" as="geometry"/>
+        </mxCell>
+
+        <!-- Label untuk Gateway -->
+        <mxCell id="gw_label" value="&lt;i&gt;Data Valid?&lt;/i&gt;" style="text;html=1;align=center;verticalAlign=top;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="295" y="515" width="75" height="20" as="geometry"/>
+        </mxCell>
+
+        <!-- Task: Ekstraksi, Cleaning & Normalisasi -->
+        <mxCell id="task_cleaning" value="Ekstraksi, Cleaning&lt;br/&gt;&amp;amp; Normalisasi" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#FFE0B2;strokeColor=#FB8C00;strokeWidth=1.5;fontSize=10;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="430" y="462" width="200" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- Task: Proses K-Means Clustering -->
+        <mxCell id="task_kmeans" value="Proses K-Means&lt;br/&gt;Clustering" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#FFE0B2;strokeColor=#FB8C00;strokeWidth=1.5;fontSize=10;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="710" y="462" width="190" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- Task: Render Visualisasi Grafik Interaktif -->
+        <mxCell id="task_render" value="Render Visualisasi&lt;br/&gt;Grafik Interaktif" style="rounded=1;whiteSpace=wrap;html=1;arcSize=20;fillColor=#FFE0B2;strokeColor=#FB8C00;strokeWidth=1.5;fontSize=10;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="462" width="200" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- ==================== LANE 4: DATABASE SQLite ==================== -->
+
+        <!-- Data Store: Tabel Kredensial Pengguna -->
+        <mxCell id="ds_kred" value="Tabel Kredensial&lt;br/&gt;Pengguna" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#E1BEE7;strokeColor=#8E24AA;fontSize=10;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="140" y="650" width="150" height="65" as="geometry"/>
+        </mxCell>
+
+        <!-- Data Store: Data Persediaan Mentah -->
+        <mxCell id="ds_mentah" value="Data Persediaan&lt;br/&gt;Mentah" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#E1BEE7;strokeColor=#8E24AA;fontSize=10;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="470" y="650" width="150" height="65" as="geometry"/>
+        </mxCell>
+
+        <!-- Data Store: Hasil Klasterisasi K-Means -->
+        <mxCell id="ds_hasil" value="Hasil Klasterisasi&lt;br/&gt;K-Means" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#E1BEE7;strokeColor=#8E24AA;fontSize=10;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="750" y="650" width="150" height="65" as="geometry"/>
+        </mxCell>
+
+        <!-- ==================== SEQUENCE FLOWS (panah solid) ==================== -->
+
+        <!-- 1. Start Event → Manajemen Akun -->
+        <mxCell id="e1" value="" style="endArrow=block;endFill=1;html=1;strokeColor=#333333;strokeWidth=1.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="start1" target="task_akun" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- 2. Manajemen Akun → Login (CROSS-LANE: koneksi utama antar-swimlane) -->
+        <mxCell id="e2" value="" style="endArrow=block;endFill=1;html=1;strokeColor=#333333;strokeWidth=1.5;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" source="task_akun" target="task_login" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- 3. Login → Mengunggah Dataset -->
+        <mxCell id="e3" value="" style="endArrow=block;endFill=1;html=1;strokeColor=#333333;strokeWidth=1.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="task_login" target="task_upload" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- 4. Mengunggah Dataset → Gateway Data Valid? (CROSS-LANE) -->
+        <mxCell id="e4" value="" style="endArrow=block;endFill=1;html=1;strokeColor=#333333;strokeWidth=1.5;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" source="task_upload" target="gw_valid" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="505" y="420"/>
+              <mxPoint x="332" y="420"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 5. Gateway → Cleaning (label: Ya) -->
+        <mxCell id="e5" value="&lt;b&gt;Ya&lt;/b&gt;" style="endArrow=block;endFill=1;html=1;strokeColor=#333333;strokeWidth=1.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=10;labelBackgroundColor=#FFFFFF;" edge="1" source="gw_valid" target="task_cleaning" parent="1">
+          <mxGeometry x="-0.2" y="10" relative="1" as="geometry">
+            <mxPoint as="offset"/>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 6. Gateway → Upload (label: Tidak, loop kembali ke atas) -->
+        <mxCell id="e6" value="&lt;b&gt;Tidak&lt;/b&gt;" style="endArrow=block;endFill=1;html=1;strokeColor=#CC0000;strokeWidth=1.5;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=1;entryDx=0;entryDy=0;fontSize=10;labelBackgroundColor=#FFFFFF;fontColor=#CC0000;" edge="1" source="gw_valid" target="task_upload" parent="1">
+          <mxGeometry x="-0.5" y="-15" relative="1" as="geometry">
+            <mxPoint as="offset"/>
+            <Array as="points">
+              <mxPoint x="250" y="488"/>
+              <mxPoint x="250" y="322"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 7. Cleaning → K-Means -->
+        <mxCell id="e7" value="" style="endArrow=block;endFill=1;html=1;strokeColor=#333333;strokeWidth=1.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="task_cleaning" target="task_kmeans" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- 8. K-Means → Render Visualisasi -->
+        <mxCell id="e8" value="" style="endArrow=block;endFill=1;html=1;strokeColor=#333333;strokeWidth=1.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="task_kmeans" target="task_render" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- 9. Render Visualisasi → Melihat Dashboard (CROSS-LANE: naik ke atas) -->
+        <mxCell id="e9" value="" style="endArrow=block;endFill=1;html=1;strokeColor=#333333;strokeWidth=1.5;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" source="task_render" target="task_dashboard" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1100" y="400"/>
+              <mxPoint x="1125" y="400"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 10. Melihat Dashboard → End Event -->
+        <mxCell id="e10" value="" style="endArrow=block;endFill=1;html=1;strokeColor=#333333;strokeWidth=1.5;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" source="task_dashboard" target="end1" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- ==================== DATA ASSOCIATIONS (panah putus-putus ke Database) ==================== -->
+
+        <!-- 11. Manajemen Akun ⤏ Tabel Kredensial (tulis data) -->
+        <mxCell id="da1" value="" style="endArrow=open;endFill=0;html=1;dashed=1;dashPattern=8 4;strokeColor=#9E9E9E;strokeWidth=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" source="task_akun" target="ds_kred" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="285" y="600"/>
+              <mxPoint x="215" y="600"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- 12. Cleaning → Data Persediaan Mentah (tulis data) -->
+        <mxCell id="da2" value="" style="endArrow=open;endFill=0;html=1;dashed=1;dashPattern=8 4;strokeColor=#9E9E9E;strokeWidth=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" source="task_cleaning" target="ds_mentah" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- 13. K-Means → Hasil Klasterisasi (tulis data) -->
+        <mxCell id="da3" value="" style="endArrow=open;endFill=0;html=1;dashed=1;dashPattern=8 4;strokeColor=#9E9E9E;strokeWidth=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" source="task_kmeans" target="ds_hasil" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- ==================== ANNOTATION ASSOCIATION ==================== -->
+
+        <!-- Garis asosiasi dari Annotation ke Task Manajemen Akun -->
+        <mxCell id="ea_annot" value="" style="endArrow=none;html=1;dashed=1;dashPattern=5 3;strokeColor=#CCCC00;strokeWidth=1;" edge="1" source="task_akun" target="annot1" parent="1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

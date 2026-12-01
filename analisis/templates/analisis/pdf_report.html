@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Laporan Clustering K-Means</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 2cm;
+        }
+        body {
+            font-family: Helvetica, sans-serif;
+            font-size: 12px;
+            color: #333;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #1d4ed8;
+            padding-bottom: 10px;
+        }
+        .header h1 {
+            color: #1d4ed8;
+            margin: 0;
+            font-size: 24px;
+        }
+        .header p {
+            margin: 5px 0 0 0;
+            color: #666;
+        }
+        .section-title {
+            background-color: #f1f5f9;
+            padding: 8px;
+            font-weight: bold;
+            font-size: 14px;
+            margin-top: 20px;
+            border-left: 4px solid #1d4ed8;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: #e2e8f0;
+            font-weight: bold;
+        }
+        .fast { color: #16a34a; font-weight: bold; }
+        .slow { color: #f59e0b; font-weight: bold; }
+        .dead { color: #dc2626; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+        <h1>Laporan Inventory (K-Means Clustering)</h1>
+        <p>Dicetak oleh: <strong>{{ user.username }}</strong></p>
+    </div>
+
+    <div style="text-align: center; margin-bottom: 30px;">
+        <h3 style="margin-bottom: 15px;">Ringkasan Eksekutif (Visualisasi Klaster)</h3>
+        
+        <div style="margin-bottom: 25px;">
+            <img src="data:image/png;base64,{{ pie_chart }}" style="width: 350px; height: auto;">
+        </div>
+        
+        <div>
+            <img src="data:image/png;base64,{{ bar_chart }}" style="width: 650px; height: auto;">
+        </div>
+    </div>
+
+    <div class="section-title">Klaster: FAST MOVING (Prioritas Restock)</div>
+    <table>
+        <thead>
+            <tr>
+                <th>Kode SKU</th>
+                <th>Nama Barang</th>
+                <th>Terjual (Unit)</th>
+                <th>Sisa Stok</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in fast_items %}
+            <tr>
+                <td>{{ item.input_kode }}</td>
+                <td>{{ item.product_name }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>{{ item.stok_akhir }}</td>
+                <td class="fast">FAST</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5" style="text-align:center;">Tidak ada data Fast Moving</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="section-title">Klaster: SLOW MOVING (Evaluasi Promosi)</div>
+    <table>
+        <thead>
+            <tr>
+                <th>Kode SKU</th>
+                <th>Nama Barang</th>
+                <th>Terjual (Unit)</th>
+                <th>Sisa Stok</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in slow_items %}
+            <tr>
+                <td>{{ item.input_kode }}</td>
+                <td>{{ item.product_name }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>{{ item.stok_akhir }}</td>
+                <td class="slow">SLOW</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5" style="text-align:center;">Tidak ada data Slow Moving</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="section-title">Klaster: DEAD STOCK (Barang Tidak Laku)</div>
+    <table>
+        <thead>
+            <tr>
+                <th>Kode SKU</th>
+                <th>Nama Barang</th>
+                <th>Terjual (Unit)</th>
+                <th>Sisa Stok</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in dead_items %}
+            <tr>
+                <td>{{ item.input_kode }}</td>
+                <td>{{ item.product_name }}</td>
+                <td>{{ item.quantity }}</td>
+                <td>{{ item.stok_akhir }}</td>
+                <td class="dead">DEAD</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5" style="text-align:center;">Tidak ada data Dead Stock</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</body>
+</html>
