@@ -3,8 +3,8 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY = 'django-insecure-_guj-*tm0ner6p_8w0ah+qhsi-8)&uu3taoeqkj8f=9ppjqt@('
-DEBUG = True
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'ganti-dengan-secret-key-anda')
+DEBUG = False
 ALLOWED_HOSTS = []
 
 INSTALLED_APPS = [
